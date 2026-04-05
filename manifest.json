@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Grocery — Auto Cart",
+  "version": "1.0",
+  "description": "Automatically adds ingredients to Blinkit cart",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://blinkit.com/*",
+    "http://localhost:5173/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Smart Grocery"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:5173/*"],
+      "js": ["content_scripts/bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://blinkit.com/*"],
+      "js": ["content_scripts/blinkit.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content_scripts/*"],
+      "matches": ["http://localhost:5173/*", "https://blinkit.com/*"]
+    }
+  ]
+}
